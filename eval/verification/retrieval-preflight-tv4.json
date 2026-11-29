@@ -1,0 +1,15 @@
+{
+  "embedding": {
+    "endpoint": "https://cn-beijing.maas.qianwenaiapi.com/compatible-mode/v1",
+    "model": "text-embedding-v4",
+    "status": "PASS",
+    "dimensions": 1024
+  },
+  "reranker": {
+    "endpoint": "",
+    "model": "",
+    "status": "BLOCKED",
+    "error_type": "UnsupportedProtocol",
+    "error_code": null
+  }
+}
