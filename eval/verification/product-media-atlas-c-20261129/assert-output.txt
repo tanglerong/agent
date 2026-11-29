@@ -1,0 +1,27 @@
+﻿表长度一致：FAMILIES=25(与 FAMILY_SPECS 同长), EXPANDED=32(与 _EXPANDED_FAMILIES 同长)
+图集C 未被使用格: []
+
+抽查 Lingua:
+   P10000 [Lingua] Lingua Hiking backpack — Capacity: 20    -> backpack
+   P10001 [Lingua] Lingua Hiking backpack — Capacity: 30    -> backpack
+   P10028 [Lingua] Lingua Insulated bottle — Capacity: 35   -> bottle
+抽查 Roamix（关键修正项）:
+   P3031 [Roamix] Roamix 航空颈枕 GX-02-4 双侧支撑且前部有托下巴结构        -> neck-pillow
+   P3047 [Roamix] Roamix 行李箱 GX-03-4 20寸 TSA锁静音轮           -> suitcase
+   P3191 [Roamix] Roamix 折叠晾衣架 GX-12-4 承重30kg可伸缩带轮         -> drying-rack
+   P3271 [Roamix] Roamix 电动剃须刀 GX-17-4 三刀头全身水洗带鬓角修剪器       -> shaver
+   P3319 [Roamix] Roamix 洁面巾 GX-20-4 100抽加厚独立包装            -> face-towel
+   P3351 [Roamix] Roamix 便携餐具 GX-22-4 钛合金筷叉勺三件带收纳盒         -> cutlery
+   P3431 [Roamix] Roamix 无线鼠标 GX-27-4 蓝牙2.4G双模 静音多设备切换     -> mouse
+抽查 Atlas / 单件:
+   P2000 [Atlas-00] Atlas 旅行收纳包 000                          -> packing-cubes
+   P1003 [Wanderlite] Wanderlite 折叠旅行双肩包 35L                   -> P1003
+   P1006 [TerraCotta] TerraCotta 手工粗陶旅行茶具套装                    -> tea-set
+   P1017 [Wanderlite] Wanderlite 轻量旅行腰包                        -> waist-bag
+   P1031 [TerraCotta] TerraCotta 手工粗陶马克杯                       -> mug
+   P1055 [SteamFree] SteamFree 便携挂烫机                          -> steamer
+   P1057 [MiniUmbrella] MiniUmbrella 五折超轻晴雨伞                     -> umbrella
+
+覆盖率: 3700 / 3700
+断言失败数: 0 逐件错误: 0
+结论: PASS
