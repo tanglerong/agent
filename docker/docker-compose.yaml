@@ -1,4 +1,4 @@
-# Globex 宿主编排：app + Qdrant + Redis + React 前端，交易/知识服务使用外置地址
+# Tradex 宿主编排：app + Qdrant + Redis + React 前端，交易/知识服务使用外置地址
 #
 # 用法：
 #   cd globex-agent

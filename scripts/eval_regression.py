@@ -447,7 +447,7 @@ async def _run_case_with_events(client, judge_client, case, ground_truth, sessio
 
 def render_report(results: list[dict]) -> str:
     lines = [
-        f"# Globex 评测回归报告（{datetime.now().strftime('%Y-%m-%d %H:%M')}）",
+        f"# Tradex 评测回归报告（{datetime.now().strftime('%Y-%m-%d %H:%M')}）",
         "",
         f"总览：{sum(1 for r in results if r['verdict'] == 'PASS')}/{len(results)} PASS，"
         f"平均分 {sum(r['score'] for r in results) / len(results):.3f}",

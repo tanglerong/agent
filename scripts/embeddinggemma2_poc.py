@@ -149,7 +149,7 @@ def serve(probe: Probe, port: int):
     import uvicorn
 
     # 无文件路径或 URL 输入，无商品/买家数据；仅本机实验，不是生产上传接口。
-    app = FastAPI(title="Globex 图片检索独立验证", description="仅检索 35 份示意素材，不返回商品或 SKU。")
+    app = FastAPI(title="Tradex 图片检索独立验证", description="仅检索 35 份示意素材，不返回商品或 SKU。")
 
     @app.middleware("http")
     async def local_only(request: Request, call_next):

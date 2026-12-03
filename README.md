@@ -1,14 +1,15 @@
-# Globex 跨境电商 Agent
+# Tradex 跨境电商 Agent
 
 基于 [AgentScope 2.0](https://github.com/agentscope-ai/agentscope) 的跨境电商购物 Agent MVP：一个「超级框」式买家助手，用自然语言完成**找商品、比价、算到手价、咨询品类、下单与售后**的全流程。
 
 后端采用 DDD 洋葱架构，主 Agent（`CommerceConcierge`）可直接干简单任务，必要时把独立子任务并发派发给专家子 Agent（`SearchAgent` 商品检索 / `TradeAgent` 下单交易）。前端是 React + AG-UI 的实时会话工作台。
 
-![Globex 应用总览](assets/readme/globex-app-overview.png)
+![Tradex 应用总览](assets/readme/globex-app-overview.png)
 
 ## 核心能力
 
 - **商品检索**：embedding 向量召回 + 可选 rerank 精排的两阶段链路，结构化硬约束过滤（价格上限、目的国可达），命中商品自动内联到手价（小计 + 运费 + 关税）。
+- **商品展示图片**：离线生成 4×4 图集（sprite sheet）+ 注册表映射，前端按 SVG 视口裁格展示；接口 `GET /commerce/product-media` 只公开映射且标记 `image_kind: "illustration"`，示意非实拍，不参与模型输入。
 - **多轮会话与规划**：每个会话一个主 Agent 实例，落盘恢复；3 步以上任务自动建任务清单，多子任务同轮并发派发。
 - **长期买家记忆**：偏好提炼后写入向量库（`buyer_memory.db`，每位买家上限 200 条），按本轮 query 语义相关性注入；`dislike` 作为硬约束全量保留。
 - **品类知识库（RAG）**：热卖款型、参数判断口径、价格区间、避坑与跨境通则，支持按证据 ID 回读依据。
@@ -66,9 +67,17 @@ uv run --frozen --extra local python scripts/dev.py init --demo
 # 4. 配置与依赖检查（不校验密钥有效性与外部连通性）
 uv run --frozen --extra local python scripts/dev.py check
 
-# 5. 启动后端（commerce + knowledge + globex 三个进程，终端需保持运行）
+# 5. 启动后端（commerce + knowledge + tradex 三个进程，终端需保持运行）
 uv run --frozen --extra local python scripts/dev.py start
 ```
+
+`--demo` 只写入 12 条合成演示商品。若要让完整目录（3,700 SPU / 7,105 SKU）都能真实走通下单链路，把目录整份写入本地交易库：
+
+```bash
+uv run --frozen --extra local python scripts/seed_full_catalog.py
+```
+
+脚本会先用 SQLite backup API 备份 `commerce.sqlite3`，再在单事务内按 `(sourceId, sourceSkuId)` 唯一性重建 `merchant_products`，售价/币种/库存取自目录原值。
 
 前端另开一个终端：
 
@@ -80,7 +89,7 @@ npm --prefix frontend run dev -- --host 127.0.0.1 --port 5173 --strictPort
 - 后端：http://127.0.0.1:8000 （健康检查 `/health`）
 - 前端：http://127.0.0.1:5173
 
-`scripts/dev.py` 支持 `init / check / start / status / stop`；`--external` 表示只起 Globex 并连接 `.env` 中已有的外置中台，`--runtime-dir` 指定独立运行目录（默认 `runtime/local`）。
+`scripts/dev.py` 支持 `init / check / start / status / stop`；`--external` 表示只起 Tradex 并连接 `.env` 中已有的外置中台，`--runtime-dir` 指定独立运行目录（默认 `runtime/local`）。
 
 ### Docker Compose
 
@@ -138,6 +147,7 @@ make eval-harness-release      # 启用默认策略/阈值/模型前的收益门
 | WS | `/commerce/events` | 订阅会话事件流 |
 | GET | `/commerce/orders/{order_id}` | 查询订单 |
 | POST | `/commerce/orders/{order_id}/cancel` | 取消订单 |
+| GET | `/commerce/product-media` | 商品展示图片注册表（示意图，不含买家信息，可短时缓存） |
 | GET | `/health` | 健康检查（含依赖连通性与队列深度） |
 
 ## 工程协作约定

@@ -4,7 +4,7 @@
 
 ## 首次安装
 
-以下命令在 Globex 工程根目录执行。模型推理使用独立 Python 3.11 环境，避免与 AgentScope 主环境的 Torch、Transformers 依赖冲突。
+以下命令在 Tradex 工程根目录执行。模型推理使用独立 Python 3.11 环境，避免与 AgentScope 主环境的 Torch、Transformers 依赖冲突。
 
 ```bash
 uv venv --python 3.11 .venv-speech
@@ -27,7 +27,7 @@ LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8 ASR_CPU_THREADS=1 \
 
 模型在启动时加载并预热，识别阶段离线运行。默认使用 CPU 单线程；本机 M4 Pro 的小样本测试中，多线程反而更慢。设备和线程可以调整，但必须重新测量目标机器。MPS 参数入口存在，本次没有做 MPS 验收。
 
-在已有 Globex 后端配置中补充以下变量，然后用原来的启动方式重启后端：
+在已有 Tradex 后端配置中补充以下变量，然后用原来的启动方式重启后端：
 
 ```dotenv
 ASR_ENABLED=true
@@ -38,7 +38,7 @@ ASR_DAILY_SECONDS_PER_BUYER=600
 ASR_MAX_CONCURRENT=1
 ```
 
-`ASR_ALLOWED_ORIGINS` 必须和浏览器实际地址一致；使用 5178 时改为 5178，不接受通配。保留已有模型、交易、知识服务凭据、Prompt 版本和数据目录，语音配置不能绕过主项目的启动校验。独立识别服务不自动加载 Globex 的 `.env`，其 `ASR_MODEL_DIR`、`ASR_DEVICE`、`ASR_CPU_THREADS` 和可选 `ASR_INTERNAL_TOKEN` 需直接注入进程环境。
+`ASR_ALLOWED_ORIGINS` 必须和浏览器实际地址一致；使用 5178 时改为 5178，不接受通配。保留已有模型、交易、知识服务凭据、Prompt 版本和数据目录，语音配置不能绕过主项目的启动校验。独立识别服务不自动加载 Tradex 的 `.env`，其 `ASR_MODEL_DIR`、`ASR_DEVICE`、`ASR_CPU_THREADS` 和可选 `ASR_INTERNAL_TOKEN` 需直接注入进程环境。
 
 前端 Vite 已代理 `/commerce` 的 WebSocket；不需要把识别服务地址或内部令牌暴露给浏览器。麦克风需要 HTTPS 或 localhost 安全上下文，普通局域网 HTTP 地址不可用。
 

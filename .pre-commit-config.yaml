@@ -2,7 +2,7 @@ repos:
   - repo: local
     hooks:
       - id: globex-secret-check
-        name: Globex staged credential scan
+        name: Tradex staged credential scan
         entry: python3 scripts/check_secrets.py --staged
         language: system
         pass_filenames: false

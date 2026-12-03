@@ -405,11 +405,11 @@ export default function App() {
         <button
           className="brand"
           onClick={() => switchView("shopping")}
-          aria-label="Globex 环球好物首页"
+          aria-label="Tradex 环球好物首页"
         >
           <Icon name="globe" className="brand-mark" />
           <span>
-            <span className="brand-name">Globex</span>
+            <span className="brand-name">Tradex</span>
             <span className="brand-subtitle">YOUR SHOPPING COMPANION</span>
           </span>
         </button>
@@ -471,7 +471,7 @@ export default function App() {
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
               </button>
               <span className="mobile-brand-mark" aria-hidden="true"><Icon name="globe" /></span>
-              <div><div className="mobile-header-title">{view === "shopping" ? "Globex" : view === "favorites" ? "心选收藏" : view === "orders" ? "我的订单" : view === "preferences" ? "长期偏好" : view === "skills" ? "扩展中心" : "自动化"}{view === "shopping" && <small>环球好物</small>}</div><div className="breadcrumb"><span>Globex</span><span>／</span><span>环球好物</span></div>
+              <div><div className="mobile-header-title">{view === "shopping" ? "Tradex" : view === "favorites" ? "心选收藏" : view === "orders" ? "我的订单" : view === "preferences" ? "长期偏好" : view === "skills" ? "扩展中心" : "自动化"}{view === "shopping" && <small>环球好物</small>}</div><div className="breadcrumb"><span>Tradex</span><span>／</span><span>环球好物</span></div>
               <h1>{view === "shopping" ? agent.history.find(item => item.id === agent.sessionId)?.title ?? "新的选购" : navItems.find((item) => item.id === (view === "favorites" ? "orders" : view))?.label}</h1></div>
             </div>
             <div className="topbar-actions">
@@ -738,7 +738,7 @@ export default function App() {
               <ShoppingPlans {...planProps} compact />
             </div>}
             <label htmlFor="query" className="sr-only">
-              告诉 Globex 你想寻找的好物
+              告诉 Tradex 你想寻找的好物
             </label>
             <button type="button" className="composer-plan-toggle"
               disabled={busy||voice.blocking||!!agent.toolApprovals?.length||!!agent.recoverableRunId||agent.confirmations.some(c=>c.status==="pending"&&!c.expired)}
@@ -788,7 +788,7 @@ export default function App() {
             </div>
           </form>
           <footer className="preview-footer">
-            <span>Globex 环球好物</span>
+            <span>Tradex 环球好物</span>
             <span>·</span>
             <span>好物跨越距离，选择回到你心里</span>
           </footer>

@@ -174,7 +174,7 @@ def main(argv: list[str] | None = None, *, project: Path = PROJECT) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('init', 'check', 'start', 'status', 'stop'))
     parser.add_argument('--demo', action='store_true', help='显式创建合成商品、价格和库存，只写全新演示库')
-    parser.add_argument('--external', action='store_true', help='只启动 Globex，连接 .env 中的外部中央服务')
+    parser.add_argument('--external', action='store_true', help='只启动 Tradex，连接 .env 中的外部中央服务')
     parser.add_argument('--runtime-dir', type=Path, help='独立运行目录，默认 runtime/local')
     parser.add_argument('--port', type=int, default=8000)
     parser.add_argument('--commerce-port', type=int, default=8003)
